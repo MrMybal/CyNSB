@@ -11,3 +11,18 @@ out/
 *.cynsb
 *.obj
 compile_commands.json
+
+# Documentation dependencies and private working records
+node_modules/
+.CyDocBuild/internal/
+
+# Local configuration, credentials and generated diagnostics
+.env
+.env.*
+!.env.example
+.codex/
+.claude/
+*.log
+*.tmp
+bench-out/
+CMakeUserPresets.json

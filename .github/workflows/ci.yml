@@ -10,6 +10,25 @@ permissions:
   contents: read
 
 jobs:
+  documentation:
+    name: Bilingual manual (CyDoc 0.2.0)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: .CyDocBuild/package-lock.json
+      - name: Install pinned documentation toolchain
+        run: npm ci --prefix .CyDocBuild --ignore-scripts --no-audit --no-fund
+      - name: Build and validate English and French
+        run: |
+          npm run build --prefix .CyDocBuild
+          npm run check --prefix .CyDocBuild
+      - name: Check committed reader is current
+        run: git diff --exit-code -- Documentation
+
   cpu-headless:
     name: CPU Headless (${{ matrix.os }}, ${{ matrix.preset }})
     runs-on: ${{ matrix.os }}
